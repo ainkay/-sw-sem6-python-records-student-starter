@@ -9,13 +9,16 @@ def load_rows(path):
         return list(csv.DictReader(f))
 
 
+
 def normalize_ride(row):
-    # TODO: fix this function. See the assignment for what each field must become.
+    from datetime import datetime
+
     return {
-        "ride_id": int(row["ride_id"]),
-        "ride_date": row["started_at"],
-        "duration_sec": row["duration_sec"],
+        "ride_id": row["ride_id"],
+        "ride_date": datetime.fromisoformat(row["started_at"]).date().isoformat(),
+        "duration_sec": int(row["duration_sec"]),
     }
+
 
 
 if __name__ == "__main__":
